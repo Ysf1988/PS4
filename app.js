@@ -81,6 +81,32 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1iNjNkL
 const TRACK_URL = "https://script.google.com/macros/s/AKfycbx1HyGIfUU9FPjN5TvlV8Os5D0APfvTZxDZrHU5ZdakdiXI6MfadzsfyOPsxTFUAMfr/exec";       // رابط Google Apps Script لتسجيل نقرات الطلب
 const SOCIAL = { instagram: "https://www.instagram.com/storedakhla0/", tiktok: "https://www.tiktok.com/@storedakhla", facebook: "https://www.facebook.com/StoreDakhla2", channel: "" };  // روابط حساباتك
 const TOP = {ar:"🔥 الأكثر طلبًا", fr:"🔥 Les plus demandés", en:"🔥 Most requested"};
+/* ===== قسم الأقراص (عدّل القائمة: price و games و note و img اختيارية) ===== */
+const DISKS = [
+ { name: "External HDD 500 GB", cap: "500 GB", type: "HDD", price: "", games: "", note: "", img: "" },
+ { name: "External HDD 1 TB", cap: "1 TB", type: "HDD", price: "", games: "", note: "", img: "" },
+ { name: "External HDD 2 TB", cap: "2 TB", type: "HDD", price: "", games: "", note: "", img: "" }
+];
+const DT = {
+ ar:{t:"💽 الأقراص",intro:"أقراص تخزين لجهاز PS4. اضغط على «اطلب» لمعرفة السعر والتوفر.",cap:"السعة",games:"الألعاب",ask:"اسأل عن السعر",order:"💬 اطلب هذا القرص",msg:"سلام، أريد الاستفسار عن القرص:"},
+ fr:{t:"💽 Disques",intro:"Disques de stockage pour PS4. Cliquez sur « Commander » pour le prix et la disponibilité.",cap:"Capacité",games:"Jeux",ask:"Demandez le prix",order:"💬 Commander ce disque",msg:"Bonjour, je voudrais des infos sur le disque :"},
+ en:{t:"💽 Disks",intro:"Storage disks for PS4. Tap “Order” to ask about price and availability.",cap:"Capacity",games:"Games",ask:"Ask for price",order:"💬 Order this disk",msg:"Hi, I'd like info about the disk:"}
+};
+function trackDisk(i) { if (DISKS[i]) track("💽 " + DISKS[i].name, "disk"); }
+function diskCard(k, i) {
+ const d = DT[lang], msg = encodeURIComponent(`${d.msg} ${k.name}`);
+ const pic = k.img ? `<img src="${esc(k.img)}" alt="${esc(k.name)}" loading="lazy" decoding="async" onerror="coverFail(this)">`
+  : `<div class="cover-placeholder"><strong>💽</strong><small>${esc(k.cap)}</small></div>`;
+ return `<div class="game-card">${pic}
+  <div class="game-name">${esc(k.name)}</div><div class="genre-tag">${esc(k.type)}</div>
+  <div class="game-meta">${d.cap}: <span dir="ltr">${esc(k.cap)}</span><br>${k.games ? `${d.games}: ${esc(k.games)}<br>` : ""}${k.note ? esc(k.note) + "<br>" : ""}<strong style="color:#0756a5">${k.price ? esc(k.price) : d.ask}</strong></div>
+  <a href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener" class="card-wa-btn" onclick="trackDisk(${i})">${d.order}</a></div>`;
+}
+function disksPage() {
+ const d = DT[lang];
+ return `<section class="page" id="first"><h2 class="section-title">${d.t}</h2><p style="position:relative;z-index:1">${d.intro}</p>
+  <div class="games-grid">${DISKS.map(diskCard).join("")}</div></section>`;
+}
 const FOLLOW = {ar:"تابعنا", fr:"Suivez-nous", en:"Follow us"};
 
 function parseCSV(txt) {
@@ -145,7 +171,7 @@ function renderFooter() {
 let lang = "ar", genre = "";
 try { lang = localStorage.getItem("sd_lang") || "ar"; } catch(e) {}
 const t = () => T[lang];
-const genreName = g => g === "__top" ? TOP[lang] : lang === "ar" ? (genreLabels[g] || g) : ((GL[lang] || {})[g] || g);
+const genreName = g => g === "__top" ? TOP[lang] : g === "__disks" ? DT[lang].t : lang === "ar" ? (genreLabels[g] || g) : ((GL[lang] || {})[g] || g);
 const isAr = g => gameLanguages[g.name] === "العربية";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -248,6 +274,7 @@ function coverPage() {
     <p>✅ ${HOW[lang].n}</p></div>
    <a href="${link}" target="_blank" rel="noopener noreferrer" class="cover-wa-btn"><span>${x.wa} ${PHONE}</span><span>💬</span></a>
    <a href="#first" class="cover-games-btn"><span>${x.browse}</span><span>⬇️</span></a>
+   ${DISKS.length ? `<a href="#" onclick="setGenre('__disks');return false" class="cover-games-btn" style="background:linear-gradient(135deg,#8b28ff,#5a12c9)"><span>${DT[lang].t}</span></a>` : ""}
    <a href="#reviews" class="cover-games-btn" style="background:linear-gradient(135deg,#1877f2,#0b5ed7)"><span>${REV[lang].t}</span></a>
   </div>
   <div class="store-footer-note"><p>${x.n1}</p><p>${x.n2}</p></div>
@@ -256,6 +283,7 @@ function coverPage() {
 
 /* ===== العرض والتصفية ===== */
 function render() {
+ if (genre === "__disks") { $("catalogue").innerHTML = disksPage(); return; }
  const raw = $("search").value, q0 = norm(raw), onlyAr = $("arOnly").checked;
  let q = q0;
  ALIASES.forEach(([a, b]) => { if (q.includes(a)) q = q.replace(a, b); });
@@ -285,7 +313,7 @@ function debounceRender() { clearTimeout(timer); timer = setTimeout(render, 250)
 function setGenre(g) { genre = g; buildChips(); render(); window.scrollTo(0, 0); }
 function resetFilters() { $("search").value = ""; $("arOnly").checked = false; genre = ""; buildChips(); render(); }
 function buildChips() {
- $("chips").innerHTML = [["", t().all], ...(games.some(g => g.clicks > 0) ? [["__top", TOP[lang]]] : []), ...genres.map(g => [g, genreName(g)])]
+ $("chips").innerHTML = [["", t().all], ...(games.some(g => g.clicks > 0) ? [["__top", TOP[lang]]] : []), ...(DISKS.length ? [["__disks", DT[lang].t]] : []), ...genres.map(g => [g, genreName(g)])]
   .map(([v, n]) => `<button class="chip ${v === genre ? "on" : ""}" onclick="setGenre('${v}')">${esc(n)}</button>`).join("");
 }
 
