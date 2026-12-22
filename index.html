@@ -234,7 +234,6 @@ body{
  margin:0;background:#e9eef5;color:#17283b;
  font-family:'Segoe UI', Tahoma, Arial, sans-serif;
 }
-.disc-nav{color:#fff;text-decoration:none;background:#1680db;padding:9px 13px;border-radius:7px;font-size:13px;font-weight:bold;white-space:nowrap}
 .filters{
  position:sticky;top:0;z-index:100;
  background:#102d55;color:white;padding:12px;
@@ -614,27 +613,6 @@ input{min-width:180px}
 .sf-links a.wa:hover{background:#25d366}
 .sf-copy{width:100%;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#8aa3bd}
 @media print{.site-footer,.reviews,.chips,.lang-sw,#cartPanel{display:none!important}}
-
-/* ===== قسم أقراص الألعاب الفعلية ===== */
-.disc-section{max-width:1200px;margin:28px auto 45px;padding:24px 16px;background:#fff;border-radius:18px;box-shadow:0 3px 16px #102d5510}
-.disc-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.disc-heading h2{margin:0;color:#102d55;font-size:25px}.disc-heading p{margin:7px 0 0;color:#64748b;line-height:1.7}
-#discSearch{min-width:230px;max-width:100%;padding:11px 14px;font-size:14px}
-.discs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.disc-card{overflow:hidden;border:1px solid #dbe5ef;border-radius:14px;background:#fff;display:flex;flex-direction:column;box-shadow:0 3px 12px #102d550c;min-width:0}
-.disc-card>img,.disc-placeholder{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f1f5f9}
-.disc-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:58px;color:#1769aa}
-.disc-placeholder small{font-size:10px;color:#64748b;letter-spacing:2px;margin-top:8px}
-.disc-card-body{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
-.disc-card h3{font-size:15px;line-height:1.4;margin:0;min-height:40px;color:#17283b;direction:auto}
-.disc-details{display:flex;flex-direction:column;gap:5px;color:#64748b;font-size:13px}.disc-details b{color:#102d55}
-.disc-status{font-size:12px;font-weight:700;align-self:flex-start;border-radius:20px;padding:5px 10px}.disc-status.in{background:#dcfce7;color:#166534}.disc-status.out{background:#fee2e2;color:#991b1b}
-.disc-wa,.disc-disabled{display:block;text-align:center;text-decoration:none;border-radius:8px;padding:10px;font-size:13px;font-weight:700;margin-top:auto}
-.disc-wa{background:#25d366;color:#fff}.disc-wa:hover{background:#1ebe57}.disc-disabled{background:#e5e7eb;color:#6b7280}
-.disc-message{text-align:center;background:#f1f5f9;color:#52677e;padding:22px;border-radius:12px;line-height:1.8}
-@media(max-width:600px){.disc-section{margin:18px 8px;padding:16px 10px}.disc-heading h2{font-size:21px}#discSearch{width:100%;min-width:0}.discs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.disc-card-body{padding:9px}.disc-card h3{font-size:13px}.disc-details{font-size:11px}.disc-wa,.disc-disabled{font-size:11px;padding:9px}}
-@media print{.disc-section{break-before:page;box-shadow:none}.disc-heading input,.disc-wa{display:none!important}}
-
 </style>
 </head>
 
@@ -649,17 +627,10 @@ input{min-width:180px}
   <button data-l="en" onclick="setLang('en')">EN</button>
  </div>
  <button id="printBtn" onclick="window.print()"></button>
- <a class="disc-nav" href="#discs">💿 <span id="discNavLabel">الأقراص المتوفرة</span></a>
  <div class="chips" id="chips"></div>
 </div>
 
 <div id="catalogue"></div>
-<section id="discCatalogue" class="disc-section">
- <div class="disc-heading"><div><h2 id="discTitle">💿 أقراص ألعاب PS4 المتوفرة</h2><p id="discIntro">تصفح الأقراص الموجودة حاليًا في متجرنا واطلب مباشرة عبر واتساب.</p></div>
-  <input id="discSearch" placeholder="ابحث عن قرص لعبة..." oninput="renderDiscs()">
- </div>
- <div id="discsGrid" class="discs-grid"></div>
-</section>
 <footer id="siteFooter" class="site-footer"></footer>
 <div id="fb-root"></div>
 <section id="reviews" class="reviews"></section>
