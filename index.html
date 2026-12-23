@@ -612,7 +612,9 @@ input{min-width:180px}
 .sf-links a.fb:hover{background:#1877f2}
 .sf-links a.wa:hover{background:#25d366}
 .sf-copy{width:100%;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#8aa3bd}
-@media print{.site-footer,.reviews,.chips,.lang-sw,#cartPanel{display:none!important}}
+.cd-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px #0003;transition:transform .2s}
+.cd-btn:hover{transform:translateY(-2px)}
+@media print{.cd-btn,.site-footer,.reviews,.chips,.lang-sw,#cartPanel{display:none!important}}
 </style>
 </head>
 
@@ -627,6 +629,7 @@ input{min-width:180px}
   <button data-l="en" onclick="setLang('en')">EN</button>
  </div>
  <button id="printBtn" onclick="window.print()"></button>
+ <a id="cdBtn" class="cd-btn" href="https://ysf1988.github.io/cd/"></a>
  <div class="chips" id="chips"></div>
 </div>
 
