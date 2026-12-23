@@ -80,6 +80,8 @@ function prepare() {
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1iNjNkLvAlNWYkow4Mgp1JR0Aa2wzTQknY5UT-krJFQgaHMaccc4-_NZ1n8IhHqUe_SiUaNreSef_/pub?gid=1519606279&single=true&output=csv";   // رابط Google Sheet المنشور بصيغة CSV (اتركه فارغًا لاستعمال Scripte.js)
 const TRACK_URL = "https://script.google.com/macros/s/AKfycbx1HyGIfUU9FPjN5TvlV8Os5D0APfvTZxDZrHU5ZdakdiXI6MfadzsfyOPsxTFUAMfr/exec";       // رابط Google Apps Script لتسجيل نقرات الطلب
 const SOCIAL = { instagram: "https://www.instagram.com/storedakhla0/", tiktok: "https://www.tiktok.com/@storedakhla", facebook: "https://www.facebook.com/StoreDakhla2", channel: "" };  // روابط حساباتك
+const CD_URL = "https://ysf1988.github.io/cd/";
+const CDN = {ar:"أقراص", fr:"Disques", en:"Discs"};
 const TOP = {ar:"🔥 الأكثر طلبًا", fr:"🔥 Les plus demandés", en:"🔥 Most requested"};
 const FOLLOW = {ar:"تابعنا", fr:"Suivez-nous", en:"Follow us"};
 
@@ -247,6 +249,7 @@ function coverPage() {
     <p><b>2️⃣ ${HOW[lang].m}</b> ${HOW[lang].m1}</p>
     <p>✅ ${HOW[lang].n}</p></div>
    <a href="${link}" target="_blank" rel="noopener noreferrer" class="cover-wa-btn"><span>${x.wa} ${PHONE}</span><span>💬</span></a>
+   <a href="${CD_URL}" class="cover-games-btn"><span>${CDN[lang]}</span><span>💿</span></a>
    <a href="#first" class="cover-games-btn"><span>${x.browse}</span><span>⬇️</span></a>
    <a href="#reviews" class="cover-games-btn" style="background:linear-gradient(135deg,#1877f2,#0b5ed7)"><span>${REV[lang].t}</span></a>
   </div>
@@ -356,6 +359,7 @@ function applyLang() {
  $("search").placeholder = x.ph;
  $("arLbl").textContent = x.arOnly;
  $("printBtn").textContent = x.print;
+ $("cdBtn").textContent = "💿 " + CDN[lang];
  $("cartLabel").textContent = "🛒 " + x.cart;
  $("sendBtn").textContent = x.send;
  document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
